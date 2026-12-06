@@ -670,43 +670,80 @@
       <div class="section-header">
         <div>
           <div class="section-tag">◦ 05 ◦ OUTSIDE THE WORKSPACE</div>
-          <h2 class="section-title">Curiosity beyond the <em class="serif-italic">backlog.</em></h2>
+          <h2 class="section-title">Proof I actually touch grass <em class="serif-italic">off-sprint.</em></h2>
         </div>
         <p class="section-lead">
-          Product observations, teardowns, and engineering insights exploring how technology shifts user behavior.
+          No PRDs, no KPIs, no Jira tickets—just late-night turf cricket, impulsive weekend escapes, and stacks of psychology books trying to explain why humans do what they do.
         </p>
       </div>
 
       <div class="bento-grid">
-        <a href="#contact" class="bento-card" data-bento-card="0">
-          <div class="bento-tag">TEARDOWN · AGENTIC AI</div>
-          <h3 class="bento-title">What makes an enterprise AI assistant actually useful?</h3>
-          <p class="bento-body">
-            Why 90% of chat-with-your-docs tools fail in production: the gap between semantic retrieval accuracy and
-            workflow state management.
-          </p>
-          <span class="bento-arrow">↗</span>
-        </a>
+        <!-- Card 1: Cricket -->
+        <article class="bento-card bento-photo-card" data-bento-card="0">
+          <div class="bento-media">
+            <img src="assets/cricket.jpg" alt="Late-night turf box cricket with friends" style="object-position: center 48%;" />
+            <div class="bento-media-scrim"></div>
+            <div class="bento-media-badge">TURF CRICKET</div>
+          </div>
+          <div class="bento-card-content">
+            <div class="bento-tag">01 / OFFSIDE &amp; FLOODLIGHTS</div>
+            <h3 class="bento-title">Night Turf Cricket &amp; Last-Over Drama</h3>
+            <p class="bento-body">
+              Nothing humbles a product roadmap faster than needing 14 off 4 balls under floodlights. Box cricket with the crew is my ultimate reset—pure instinct, loud appeals, zero post-mortems.
+            </p>
+          </div>
+        </article>
 
-        <a href="#contact" class="bento-card" data-bento-card="1">
-          <div class="bento-tag">PRODUCT · DEVEX</div>
-          <h3 class="bento-title">Turning developer onboarding into a product, not a wiki page</h3>
-          <p class="bento-body">
-            Treating internal engineers as external customers: measuring time-to-first-commit and automating environment
-            verification.
-          </p>
-          <span class="bento-arrow">↗</span>
-        </a>
+        <!-- Card 2: Travelling (Tap to cycle 4 destinations + 1s place overlay) -->
+        <article class="bento-card bento-photo-card" data-bento-card="1">
+          <div class="bento-media bento-media-interactive" id="travelGallery" role="button" tabindex="0" aria-label="Tap photo to switch travel destination">
+            <img src="assets/brahmagiri-trek.jpg" alt="Brahmagiri Trek viewpoint" class="travel-slide active" data-place="Brahmagiri Trek" style="object-position: center 62%;" />
+            <img src="assets/mahabaleshwar.jpg" alt="Mahabaleshwar hills" class="travel-slide" data-place="Mahabaleshwar" style="object-position: center 62%;" />
+            <img src="assets/goa.jpg" alt="Goa sunset coastline" class="travel-slide" data-place="Goa" style="object-position: center 55%;" />
+            <img src="assets/pune.jpg" alt="Pune lakeside mountains" class="travel-slide" data-place="Pune" style="object-position: center 45%;" />
+            <div class="bento-media-scrim"></div>
 
-        <a href="#contact" class="bento-card" data-bento-card="2">
-          <div class="bento-tag">SYSTEMS · RAG</div>
-          <h3 class="bento-title">From simple retrieval to multi-step agent actions</h3>
-          <p class="bento-body">
-            Where agentic retrieval workflows deliver asymmetric value over naive RAG—and where simple deterministic
-            code remains superior.
-          </p>
-          <span class="bento-arrow">↗</span>
-        </a>
+            <div class="travel-tap-hint">
+              <span>TAP PHOTO</span>
+              <span class="travel-counter" id="travelCounter">1 / 4</span>
+            </div>
+
+            <div class="travel-place-toast" id="travelPlaceToast" aria-live="polite">
+              <span class="toast-pin"></span>
+              <span id="travelPlaceName">Brahmagiri Trek</span>
+            </div>
+
+            <div class="travel-dots" id="travelDots" aria-hidden="true">
+              <span class="travel-dot active"></span>
+              <span class="travel-dot"></span>
+              <span class="travel-dot"></span>
+              <span class="travel-dot"></span>
+            </div>
+          </div>
+          <div class="bento-card-content">
+            <div class="bento-tag">02 / TRAVELOGUE · TAP IMAGE</div>
+            <h3 class="bento-title">Chasing Ridges, Coastlines &amp; Chai</h3>
+            <p class="bento-body">
+              My love for travelling runs on impulse and scenic detours—from misty Sahyadri climbs at Brahmagiri Trek and Mahabaleshwar to golden Goa sunsets and quiet lakeside Pune evenings.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Books -->
+        <article class="bento-card bento-photo-card" data-bento-card="2">
+          <div class="bento-media">
+            <img src="assets/books.jpg" alt="Personal stack of books on psychology, money, human behavior, and startups" style="object-position: center 48%;" />
+            <div class="bento-media-scrim"></div>
+            <div class="bento-media-badge">BOOKSHELF</div>
+          </div>
+          <div class="bento-card-content">
+            <div class="bento-tag">03 / MENTAL MODELS</div>
+            <h3 class="bento-title">Psychology, Money, Behavior &amp; Startups</h3>
+            <p class="bento-body">
+              Always deep in books exploring why humans make irrational choices, how money compounds, and what turns 0-to-1 startups into legends—from Peter Thiel and Cal Newport to Robert Greene and Ryan Holiday.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 

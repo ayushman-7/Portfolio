@@ -650,4 +650,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ─────────── 13. TRAVEL GALLERY TAP CYCLE (1s PLACE NAME OVERLAY) ───────────
+  const travelGallery = document.getElementById('travelGallery');
+  const travelPlaceToast = document.getElementById('travelPlaceToast');
+  const travelPlaceName = document.getElementById('travelPlaceName');
+  const travelCounter = document.getElementById('travelCounter');
+
+  if (travelGallery) {
+    const slides = Array.from(travelGallery.querySelectorAll('.travel-slide'));
+    const dots = Array.from(travelGallery.querySelectorAll('.travel-dot'));
+    let travelIdx = 0;
+    let placeTimer = null;
+
+    const showPlaceForOneSec = (name) => {
+      if (!travelPlaceToast || !travelPlaceName) return;
+      travelPlaceName.textContent = name;
+      travelPlaceToast.classList.add('visible');
+      clearTimeout(placeTimer);
+      placeTimer = setTimeout(() => {
+        travelPlaceToast.classList.remove('visible');
+      }, 1000);
+    };
+
+    const advanceTravelSlide = () => {
+      if (!slides.length) return;
+      slides[travelIdx].classList.remove('active');
+      if (dots[travelIdx]) dots[travelIdx].classList.remove('active');
+
+      travelIdx = (travelIdx + 1) % slides.length;
+
+      slides[travelIdx].classList.add('active');
+      if (dots[travelIdx]) dots[travelIdx].classList.add('active');
+      if (travelCounter) {
+        travelCounter.textContent = `${travelIdx + 1} / ${slides.length}`;
+      }
+
+      const place = slides[travelIdx].getAttribute('data-place') || '';
+      if (place) showPlaceForOneSec(place);
+    };
+
+    travelGallery.addEventListener('click', advanceTravelSlide);
+    travelGallery.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        advanceTravelSlide();
+      }
+    });
+  }
+
 });
