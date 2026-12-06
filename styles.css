@@ -41,6 +41,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -49,6 +51,7 @@ body {
   font-family: 'Manrope', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
+  max-width: 100%;
   position: relative;
   transition: background 0.4s ease, color 0.4s ease;
   min-height: 100vh;
@@ -987,6 +990,14 @@ body[data-on-method-card="true"] #cc-cursor-dot {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 92, 26, 0.15);
 }
 
+.section-header > *,
+.case-inner-grid > *,
+.bento-grid > *,
+.timeline-row > *,
+.about-layout > * {
+  min-width: 0;
+}
+
 /* Inner Grid */
 .case-inner-grid {
   position: relative;
@@ -1705,23 +1716,23 @@ body[data-on-method-card="true"] #cc-cursor-dot {
 /* ─────────── 05 · OUTSIDE THE WORKSPACE (BENTO) ─────────── */
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   align-items: stretch;
 }
 
 .bento-card {
   position: relative;
-  padding: 32px 28px;
-  border-radius: 22px;
+  padding: 28px 24px;
+  border-radius: 20px;
   background: var(--card-glass);
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  min-height: 240px;
+  gap: 10px;
+  min-height: 220px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
@@ -1743,7 +1754,7 @@ body[data-on-method-card="true"] #cc-cursor-dot {
 .bento-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--surface-alt);
   flex-shrink: 0;
@@ -1905,31 +1916,31 @@ body[data-on-method-card="true"] #cc-cursor-dot {
 }
 
 .bento-card-content {
-  padding: 24px 26px 28px;
+  padding: 18px 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   flex: 1;
 }
 
 .bento-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
   color: var(--accent-text);
 }
 
 .bento-title {
   font-family: 'Instrument Serif', serif;
-  font-size: 26px;
-  line-height: 1.15;
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.18;
   color: var(--text);
 }
 
 .bento-body {
   font-family: 'Manrope', sans-serif;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--text-muted);
   margin-top: auto;
 }
@@ -2227,11 +2238,14 @@ body[data-on-method-card="true"] #cc-cursor-dot {
 /* ─────────── RESPONSIVE BREAKPOINTS ─────────── */
 @media (max-width: 1024px) {
   :root {
-    --page-gutter: 32px;
+    --page-gutter: 28px;
+  }
+
+  .case-card {
+    padding: 36px 28px;
   }
 
   .case-inner-grid {
-    grid-template-columns: 1fr;
     gap: 32px;
   }
 
@@ -2245,13 +2259,58 @@ body[data-on-method-card="true"] #cc-cursor-dot {
   }
 
   .bento-grid {
+    gap: 16px;
+  }
+
+  .bento-card-content {
+    padding: 16px 16px 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .case-inner-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 820px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 
 @media (max-width: 768px) {
   :root {
-    --page-gutter: 20px;
+    --page-gutter: 16px;
+  }
+
+  .nav-wrap {
+    width: calc(100% - 20px);
+    top: 10px;
+  }
+
+  .nav {
+    padding: 8px 12px 8px 14px;
+    gap: 8px;
+  }
+
+  .nav-wrap.stuck .nav {
+    padding: 10px 16px;
+  }
+
+  .brand-name {
+    font-size: 13.5px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .nav-actions .resume-btn {
+    display: none;
   }
 
   .nav-links, .nav-tagline {
@@ -2262,9 +2321,15 @@ body[data-on-method-card="true"] #cc-cursor-dot {
     display: flex;
   }
 
+  .site-section {
+    padding: 72px var(--page-gutter);
+  }
+
   .section-header {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
   }
 
   .method-grid {
@@ -2291,20 +2356,77 @@ body[data-on-method-card="true"] #cc-cursor-dot {
   }
 
   .case-card {
-    padding: 28px 20px;
+    padding: 20px 16px 24px;
+    border-radius: 20px;
+  }
+
+  .case-inner-grid {
+    margin-top: 44px;
+    gap: 20px;
+  }
+
+  .case-preview-wrap {
+    aspect-ratio: auto;
+    padding: 16px;
+  }
+
+  .hud-node {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 7px 10px;
+  }
+
+  .hud-stat-pill {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .telemetry-metric-big {
+    font-size: 40px;
+  }
+
+  .stream-line {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .case-title {
+    font-size: 21px;
+  }
+
+  .case-desc {
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .case-serial {
-    top: 16px;
+    top: 14px;
     left: 16px;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     font-size: 11px;
   }
 
   .case-year {
-    top: 24px;
-    right: 20px;
+    top: 22px;
+    right: 16px;
+  }
+
+  .bento-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .bento-card-content {
+    padding: 16px 18px 20px;
+  }
+
+  .bento-title {
+    font-size: 21px;
+  }
+
+  .signature-text {
+    font-size: clamp(22px, 6.5vw, 34px);
+    padding-right: 0;
   }
 
   .footer-meta {
@@ -2324,7 +2446,7 @@ body[data-on-method-card="true"] #cc-cursor-dot {
 
 @media (max-width: 480px) {
   .hero-headline {
-    font-size: 38px;
+    font-size: 34px;
   }
 
   .contact-main-cta {
